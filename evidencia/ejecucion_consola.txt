@@ -1,0 +1,550 @@
+EVIDENCIA 2 · Sesión real de consola (entradas automatizadas, colores removidos)
+Parte del escenario de datos/ incluido en el repositorio.
+
+
+================================================================
+            RUTASUR TRANSPORTES · SISTEMA DE PASAJES            
+================================================================
+
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: 
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Nómina de pasajeros por viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje:   [a] Apellido paterno (A-Z)
+  [b] Nombres (A-Z)
+  [c] Número de asiento (ascendente)
+Ordenar por: 
+--- NÓMINA · Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 · Orden: Apellido paterno (A-Z) ---
+Asiento  Ap. paterno  Ap. materno  Nombres           Embarque    Destino final
+-------  -----------  -----------  ----------------  ----------  -------------
+5        Álvarez      Contreras    José Tomás        Concepción  Santiago     
+7        Herrera      Castro       Antonia           Concepción  Linares      
+6        Muñoz        Vega         Francisca         Linares     Rancagua     
+1        Navarro      Lagos        Benjamín          Concepción  Talca        
+12       Rojas        Pérez        Matías Ignacio    Chillán     Talca        
+12       Soto         Araya        Camila Fernanda   Talca       Santiago     
+12       Soto         Muñoz        Valentina Andrea  Concepción  Chillán      
+[INFO] Pasajes vigentes: 7
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Nómina de pasajeros por viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje:   [a] Apellido paterno (A-Z)
+  [b] Nombres (A-Z)
+  [c] Número de asiento (ascendente)
+Ordenar por: 
+--- NÓMINA · Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 · Orden: Nombres (A-Z) ---
+Asiento  Ap. paterno  Ap. materno  Nombres           Embarque    Destino final
+-------  -----------  -----------  ----------------  ----------  -------------
+7        Herrera      Castro       Antonia           Concepción  Linares      
+1        Navarro      Lagos        Benjamín          Concepción  Talca        
+12       Soto         Araya        Camila Fernanda   Talca       Santiago     
+6        Muñoz        Vega         Francisca         Linares     Rancagua     
+5        Álvarez      Contreras    José Tomás        Concepción  Santiago     
+12       Rojas        Pérez        Matías Ignacio    Chillán     Talca        
+12       Soto         Muñoz        Valentina Andrea  Concepción  Chillán      
+[INFO] Pasajes vigentes: 7
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Nómina de pasajeros por viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje:   [a] Apellido paterno (A-Z)
+  [b] Nombres (A-Z)
+  [c] Número de asiento (ascendente)
+Ordenar por: 
+--- NÓMINA · Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 · Orden: Número de asiento (ascendente) ---
+Asiento  Ap. paterno  Ap. materno  Nombres           Embarque    Destino final
+-------  -----------  -----------  ----------------  ----------  -------------
+1        Navarro      Lagos        Benjamín          Concepción  Talca        
+5        Álvarez      Contreras    José Tomás        Concepción  Santiago     
+6        Muñoz        Vega         Francisca         Linares     Rancagua     
+7        Herrera      Castro       Antonia           Concepción  Linares      
+12       Soto         Muñoz        Valentina Andrea  Concepción  Chillán      
+12       Rojas        Pérez        Matías Ignacio    Chillán     Talca        
+12       Soto         Araya        Camila Fernanda   Talca       Santiago     
+[INFO] Pasajes vigentes: 7
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Pasajes vigentes y anulados de un viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: 
+--- Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 ---
+ID  Viaje  Asiento  Pasajero                      Tramo                   Valor    Estado 
+--  -----  -------  ----------------------------  ----------------------  -------  -------
+1   1      12       Valentina Andrea Soto Muñoz   Concepción -> Chillán   $6.000   VIGENTE
+2   1      12       Matías Ignacio Rojas Pérez    Chillán -> Talca        $7.000   VIGENTE
+3   1      12       Camila Fernanda Soto Araya    Talca -> Santiago       $7.000   VIGENTE
+4   1      5        José Tomás Álvarez Contreras  Concepción -> Santiago  $10.000  VIGENTE
+5   1      6        Francisca Muñoz Vega          Linares -> Rancagua     $7.000   VIGENTE
+6   1      7        Diego Alonso Fuentes Rojas    Chillán -> Santiago     $9.000   ANULADO
+7   1      7        Antonia Herrera Castro        Concepción -> Linares   $7.000   VIGENTE
+8   1      1        Benjamín Navarro Lagos        Concepción -> Talca     $8.000   VIGENTE
+[INFO] Vigentes: 7 | Anulados: 1
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Recaudación vigente de un viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: 
+--- RECAUDACIÓN · Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 ---
+Concepto               Pasajes  Monto  
+---------------------  -------  -------
+Vigente (recaudación)  7        $52.000
+Anulados (excluidos)   1        $9.000 
+[OK] Recaudación vigente: $52.000
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: 
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: 
+================================================================
+                            PASAJES                             
+================================================================
+  [1] Vender pasaje
+  [2] Anular pasaje
+  [3] Ver pasajes de un viaje (vigentes y anulados)
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Venta de pasaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: RUT o ID del cliente: [INFO] Cliente: Valentina Andrea Soto Muñoz (19876543-0)
+
+--- Paradas del viaje (en orden de recorrido) ---
+  [1] Concepción
+  [2] Chillán
+  [3] Linares
+  [4] Talca
+  [5] Rancagua
+  [6] Santiago
+Número de la ciudad de embarque: Número de la ciudad de destino: 
+--- Mapa de asientos para el tramo (verde = libre, rojo = ocupado) ---
+  [XX] [02]   [03] [04] 
+  [XX] [XX]   [XX] [08] 
+  [09] [10]   [11] [XX] 
+  [13] [14]   [15] [16] 
+  [17] [18]   [19] [20] 
+  [21] [22]   [23] [24] 
+  [25] [26]   [27] [28] 
+  [29] [30]   [31] [32] 
+  [33] [34]   [35] [36] 
+  [37] [38]   [39] [40] 
+[INFO] Libres: 35 de 40
+Número de asiento: [ERROR] El asiento 12 está ocupado en ese tramo. Elija uno en verde.
+Número de asiento: [INFO] Tramo Chillán -> Rancagua, asiento 3, valor $8.000
+¿Confirmar la venta? (s/n): [OK] Pasaje 13 vendido por $8.000.
+Presione Enter para continuar...
+================================================================
+                            PASAJES                             
+================================================================
+  [1] Vender pasaje
+  [2] Anular pasaje
+  [3] Ver pasajes de un viaje (vigentes y anulados)
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Anular pasaje ---
+ID del pasaje: ID  Viaje  Asiento  Pasajero                     Tramo                Valor   Estado 
+--  -----  -------  ---------------------------  -------------------  ------  -------
+13  1      3        Valentina Andrea Soto Muñoz  Chillán -> Rancagua  $8.000  VIGENTE
+¿Anular este pasaje? (s/n): [OK] Pasaje 13 anulado. El asiento 3 quedó libre solo en el tramo Chillán -> Rancagua.
+Presione Enter para continuar...
+================================================================
+                            PASAJES                             
+================================================================
+  [1] Vender pasaje
+  [2] Anular pasaje
+  [3] Ver pasajes de un viaje (vigentes y anulados)
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Anular pasaje ---
+ID del pasaje: ID  Viaje  Asiento  Pasajero                     Tramo                Valor   Estado 
+--  -----  -------  ---------------------------  -------------------  ------  -------
+13  1      3        Valentina Andrea Soto Muñoz  Chillán -> Rancagua  $8.000  ANULADO
+[ERROR] El pasaje 13 ya se encuentra anulado.
+Presione Enter para continuar...
+================================================================
+                            PASAJES                             
+================================================================
+  [1] Vender pasaje
+  [2] Anular pasaje
+  [3] Ver pasajes de un viaje (vigentes y anulados)
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Pasajes vigentes y anulados de un viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: 
+--- Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 ---
+ID  Viaje  Asiento  Pasajero                      Tramo                   Valor    Estado 
+--  -----  -------  ----------------------------  ----------------------  -------  -------
+1   1      12       Valentina Andrea Soto Muñoz   Concepción -> Chillán   $6.000   VIGENTE
+2   1      12       Matías Ignacio Rojas Pérez    Chillán -> Talca        $7.000   VIGENTE
+3   1      12       Camila Fernanda Soto Araya    Talca -> Santiago       $7.000   VIGENTE
+4   1      5        José Tomás Álvarez Contreras  Concepción -> Santiago  $10.000  VIGENTE
+5   1      6        Francisca Muñoz Vega          Linares -> Rancagua     $7.000   VIGENTE
+6   1      7        Diego Alonso Fuentes Rojas    Chillán -> Santiago     $9.000   ANULADO
+7   1      7        Antonia Herrera Castro        Concepción -> Linares   $7.000   VIGENTE
+8   1      1        Benjamín Navarro Lagos        Concepción -> Talca     $8.000   VIGENTE
+13  1      3        Valentina Andrea Soto Muñoz   Chillán -> Rancagua     $8.000   ANULADO
+[INFO] Vigentes: 7 | Anulados: 2
+Presione Enter para continuar...
+================================================================
+                            PASAJES                             
+================================================================
+  [1] Vender pasaje
+  [2] Anular pasaje
+  [3] Ver pasajes de un viaje (vigentes y anulados)
+  [0] Volver
+Seleccione una opción: 
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: 
+================================================================
+                            CLIENTES                            
+================================================================
+  [1] Registrar cliente
+  [2] Listar clientes
+  [3] Buscar por RUT
+  [4] Buscar por nombre o apellido
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Registrar cliente ---
+RUT (ej: 12345678-5): [ERROR] El RUT 19876543-0 ya está registrado.
+RUT (ej: 12345678-5): [AVISO] Operación cancelada por el usuario.
+Presione Enter para continuar...
+================================================================
+                            CLIENTES                            
+================================================================
+  [1] Registrar cliente
+  [2] Listar clientes
+  [3] Buscar por RUT
+  [4] Buscar por nombre o apellido
+  [0] Volver
+Seleccione una opción: 
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: 
+================================================================
+                             BUSES                              
+================================================================
+  [1] Registrar bus
+  [2] Listar buses
+  [3] Consultar bus por ID
+  [4] Cambiar estado de disponibilidad
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Registrar bus ---
+Patente (ej: ABCD12): [ERROR] La patente ABCD12 ya está registrada.
+Patente (ej: ABCD12): Capacidad (1 a 80 asientos): [ERROR] El valor debe ser mayor o igual a 1.
+Capacidad (1 a 80 asientos): [AVISO] Operación cancelada por el usuario.
+Presione Enter para continuar...
+================================================================
+                             BUSES                              
+================================================================
+  [1] Registrar bus
+  [2] Listar buses
+  [3] Consultar bus por ID
+  [4] Cambiar estado de disponibilidad
+  [0] Volver
+Seleccione una opción: 
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: 
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Recaudación vigente de un viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: 
+--- RECAUDACIÓN · Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 ---
+Concepto               Pasajes  Monto  
+---------------------  -------  -------
+Vigente (recaudación)  7        $52.000
+Anulados (excluidos)   2        $17.000
+[OK] Recaudación vigente: $52.000
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: 
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: [OK] Datos guardados. ¡Hasta pronto!
+
+=================== REINICIO DE LA APLICACIÓN ===================
+(nuevo proceso: el pasaje 13 sigue ANULADO y la recaudación lo excluye)
+
+
+================================================================
+            RUTASUR TRANSPORTES · SISTEMA DE PASAJES            
+================================================================
+
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: 
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Pasajes vigentes y anulados de un viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: 
+--- Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 ---
+ID  Viaje  Asiento  Pasajero                      Tramo                   Valor    Estado 
+--  -----  -------  ----------------------------  ----------------------  -------  -------
+1   1      12       Valentina Andrea Soto Muñoz   Concepción -> Chillán   $6.000   VIGENTE
+2   1      12       Matías Ignacio Rojas Pérez    Chillán -> Talca        $7.000   VIGENTE
+3   1      12       Camila Fernanda Soto Araya    Talca -> Santiago       $7.000   VIGENTE
+4   1      5        José Tomás Álvarez Contreras  Concepción -> Santiago  $10.000  VIGENTE
+5   1      6        Francisca Muñoz Vega          Linares -> Rancagua     $7.000   VIGENTE
+6   1      7        Diego Alonso Fuentes Rojas    Chillán -> Santiago     $9.000   ANULADO
+7   1      7        Antonia Herrera Castro        Concepción -> Linares   $7.000   VIGENTE
+8   1      1        Benjamín Navarro Lagos        Concepción -> Talca     $8.000   VIGENTE
+13  1      3        Valentina Andrea Soto Muñoz   Chillán -> Rancagua     $8.000   ANULADO
+[INFO] Vigentes: 7 | Anulados: 2
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: [INFO] Puede escribir 'x' en cualquier pregunta para cancelar.
+
+--- Recaudación vigente de un viaje ---
+ID  Fecha       Hora   Recorrido               Bus     Asientos  Tarifa base
+--  ----------  -----  ----------------------  ------  --------  -----------
+1   2026-12-15  08:00  Concepción -> Santiago  ABCD12  40        $10.000    
+2   2026-12-15  09:30  Santiago -> Concepción  BCDF34  44        $12.000    
+3   2026-12-20  15:00  Concepción -> Santiago  ABCD12  40        $10.000    
+ID del viaje: 
+--- RECAUDACIÓN · Viaje 1: Concepción -> Santiago, 2026-12-15 08:00 ---
+Concepto               Pasajes  Monto  
+---------------------  -------  -------
+Vigente (recaudación)  7        $52.000
+Anulados (excluidos)   2        $17.000
+[OK] Recaudación vigente: $52.000
+Presione Enter para continuar...
+================================================================
+                      CONSULTAS Y REPORTES                      
+================================================================
+  [1] Nómina de pasajeros por viaje (ordenada)
+  [2] Pasajes vigentes y anulados de un viaje
+  [3] Recaudación vigente de un viaje
+  [4] Ocupación y disponibilidad de asientos por tramo
+  [5] Listado de clientes
+  [6] Listado de buses
+  [7] Listado de viajes programados
+  [0] Volver
+Seleccione una opción: 
+================================================================
+                         MENÚ PRINCIPAL                         
+================================================================
+  [1] Clientes
+  [2] Buses
+  [3] Ciudades
+  [4] Viajes
+  [5] Pasajes (venta y anulación)
+  [6] Consultas y reportes
+  [0] Salir
+Seleccione una opción: [OK] Datos guardados. ¡Hasta pronto!
