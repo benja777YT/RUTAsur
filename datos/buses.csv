@@ -1,0 +1,4 @@
+id_bus,patente,capacidad,estado
+1,ABCD12,40,disponible
+2,BCDF34,44,disponible
+3,KL1234,20,no disponible

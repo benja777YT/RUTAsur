@@ -1,0 +1,42 @@
+EVIDENCIA 1 · Pruebas automáticas de aceptación
+Comando: python -m unittest -v
+Fecha: 2026-11-27 15:27
+
+test_busqueda_binaria (tests.test_aceptacion.TestAlgoritmos.test_busqueda_binaria) ... ok
+test_merge_sort_ordena_y_es_estable (tests.test_aceptacion.TestAlgoritmos.test_merge_sort_ordena_y_es_estable) ... ok
+test_07_asiento_superpuesto_rechazado (tests.test_aceptacion.TestAsientos.test_07_asiento_superpuesto_rechazado) ... ok
+test_08_asiento_reutilizado_consecutivo (tests.test_aceptacion.TestAsientos.test_08_asiento_reutilizado_consecutivo) ... ok
+test_08_reutilizacion_en_sentido_norte_sur (tests.test_aceptacion.TestAsientos.test_08_reutilizacion_en_sentido_norte_sur) ... ok
+test_09_anulacion_libera_solo_ese_tramo (tests.test_aceptacion.TestAsientos.test_09_anulacion_libera_solo_ese_tramo) ... ok
+test_10_anulacion_repetida_rechazada (tests.test_aceptacion.TestAsientos.test_10_anulacion_repetida_rechazada) ... ok
+test_anular_inexistente_rechazado (tests.test_aceptacion.TestAsientos.test_anular_inexistente_rechazado) ... ok
+test_11_nomina_por_apellido (tests.test_aceptacion.TestNominaYReportes.test_11_nomina_por_apellido) ... ok
+test_11_nomina_por_asiento_y_destino_visible (tests.test_aceptacion.TestNominaYReportes.test_11_nomina_por_asiento_y_destino_visible) ... ok
+test_11_nomina_por_nombre (tests.test_aceptacion.TestNominaYReportes.test_11_nomina_por_nombre) ... ok
+test_12_asiento_repetido_diferenciado (tests.test_aceptacion.TestNominaYReportes.test_12_asiento_repetido_diferenciado) ... ok
+test_13_recaudacion_excluye_anulados (tests.test_aceptacion.TestNominaYReportes.test_13_recaudacion_excluye_anulados) ... ok
+test_nomina_excluye_anulados (tests.test_aceptacion.TestNominaYReportes.test_nomina_excluye_anulados) ... ok
+test_ocupacion_por_tramo (tests.test_aceptacion.TestNominaYReportes.test_ocupacion_por_tramo) ... ok
+test_ordenar_no_altera_archivo (tests.test_aceptacion.TestNominaYReportes.test_ordenar_no_altera_archivo) ... ok
+test_14_reinicio_conserva_datos_y_estados (tests.test_aceptacion.TestPersistencia.test_14_reinicio_conserva_datos_y_estados) ... ok
+test_archivos_inexistentes_o_vacios (tests.test_aceptacion.TestPersistencia.test_archivos_inexistentes_o_vacios) ... ok
+test_filas_corruptas_se_omiten (tests.test_aceptacion.TestPersistencia.test_filas_corruptas_se_omiten) ... ok
+test_01_cliente_duplicado_rechazado (tests.test_aceptacion.TestRegistros.test_01_cliente_duplicado_rechazado) ... ok
+test_01_patente_duplicada_rechazada (tests.test_aceptacion.TestRegistros.test_01_patente_duplicada_rechazada) ... ok
+test_01_rut_invalido_rechazado (tests.test_aceptacion.TestRegistros.test_01_rut_invalido_rechazado) ... ok
+test_02_asiento_invalido_rechazado (tests.test_aceptacion.TestRegistros.test_02_asiento_invalido_rechazado) ... ok
+test_02_capacidad_invalida_rechazada (tests.test_aceptacion.TestRegistros.test_02_capacidad_invalida_rechazada) ... ok
+test_bus_ya_asignado_rechazado (tests.test_aceptacion.TestRegistros.test_bus_ya_asignado_rechazado) ... ok
+test_viaje_solo_entre_extremos (tests.test_aceptacion.TestRegistros.test_viaje_solo_entre_extremos) ... ok
+test_03_concepcion_santiago_100 (tests.test_aceptacion.TestTarifas.test_03_concepcion_santiago_100) ... ok
+test_04_chillan_santiago_90 (tests.test_aceptacion.TestTarifas.test_04_chillan_santiago_90) ... ok
+test_05_santiago_rancagua_60 (tests.test_aceptacion.TestTarifas.test_05_santiago_rancagua_60) ... ok
+test_06_origen_igual_destino_rechazado (tests.test_aceptacion.TestTarifas.test_06_origen_igual_destino_rechazado) ... ok
+test_tabla_de_la_pauta (tests.test_aceptacion.TestTarifas.test_tabla_de_la_pauta) ... ok
+test_tarifa_base_configurable (tests.test_aceptacion.TestTarifas.test_tarifa_base_configurable) ... ok
+test_tramo_contra_sentido_rechazado (tests.test_aceptacion.TestTarifas.test_tramo_contra_sentido_rechazado) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.189s
+
+OK
