@@ -1,7 +1,3 @@
-EVIDENCIA 1 · Pruebas automáticas de aceptación
-Comando: python -m unittest -v
-Fecha: 2026-11-27 15:27
-
 test_busqueda_binaria (tests.test_aceptacion.TestAlgoritmos.test_busqueda_binaria) ... ok
 test_merge_sort_ordena_y_es_estable (tests.test_aceptacion.TestAlgoritmos.test_merge_sort_ordena_y_es_estable) ... ok
 test_07_asiento_superpuesto_rechazado (tests.test_aceptacion.TestAsientos.test_07_asiento_superpuesto_rechazado) ... ok
@@ -37,6 +33,6 @@ test_tarifa_base_configurable (tests.test_aceptacion.TestTarifas.test_tarifa_bas
 test_tramo_contra_sentido_rechazado (tests.test_aceptacion.TestTarifas.test_tramo_contra_sentido_rechazado) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.189s
+Ran 33 tests in 2.730s
 
 OK
