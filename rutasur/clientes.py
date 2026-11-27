@@ -1,5 +1,3 @@
-"""RF01 · Gestión de clientes: registrar, listar y buscar."""
-
 from rutasur import persistencia as db
 from rutasur import ui
 from rutasur.algoritmos import busqueda_binaria, busqueda_secuencial, merge_sort
@@ -16,7 +14,6 @@ ENTIDAD = "clientes"
 
 
 def listar_clientes() -> list[Registro]:
-    """Todos los clientes en el orden persistido (ascendente por ID)."""
     return db.leer(ENTIDAD)
 
 
@@ -29,14 +26,12 @@ def _clave_rut(cliente: Registro) -> str:
 
 
 def buscar_por_id(id_cliente: int, clientes: list[Registro] | None = None) -> Registro | None:
-    """Búsqueda binaria por ID (el archivo está ordenado por ID)."""
     datos = clientes if clientes is not None else listar_clientes()
     indice = busqueda_binaria(datos, id_cliente, _clave_id_cliente)
     return datos[indice] if indice != -1 else None
 
 
 def buscar_por_rut(rut: str, clientes: list[Registro] | None = None) -> Registro | None:
-    """Ordena un índice por RUT con Merge Sort y luego aplica búsqueda binaria."""
     datos = clientes if clientes is not None else listar_clientes()
     rut_normalizado = validar_rut(rut)
     indice_rut = merge_sort(datos, _clave_rut)
@@ -45,7 +40,6 @@ def buscar_por_rut(rut: str, clientes: list[Registro] | None = None) -> Registro
 
 
 def buscar_por_nombre(texto: str) -> list[Registro]:
-    """Búsqueda secuencial por coincidencia parcial en nombres o apellidos."""
     patron = normalizar(texto)
     if not patron:
         raise ErrorValidacion("Ingrese al menos una letra para buscar.")
@@ -57,14 +51,12 @@ def buscar_por_nombre(texto: str) -> list[Registro]:
 
 
 def nombre_completo(cliente: Registro) -> str:
-    """Nombre completo de un cliente."""
     return f"{cliente['nombres']} {cliente['apellido_paterno']} {cliente['apellido_materno']}"
 
 
 def registrar_cliente(
     rut: str, nombres: str, apellido_paterno: str, apellido_materno: str, contacto: str
 ) -> Registro:
-    """Valida y registra un cliente nuevo. Rechaza RUT duplicados."""
     rut_valido = validar_rut(rut)
     cliente: Registro = {
         "rut": rut_valido,
@@ -85,7 +77,6 @@ def registrar_cliente(
 # ----------------------------------------------------------------- consola --
 
 def mostrar_clientes(clientes: list[Registro]) -> None:
-    """Tabla de clientes."""
     filas = [
         [c["id_cliente"], c["rut"], c["nombres"], c["apellido_paterno"], c["apellido_materno"], c["contacto"]]
         for c in clientes
@@ -135,7 +126,6 @@ def _ui_buscar_nombre() -> None:
 
 
 def menu_clientes() -> None:
-    """Submenú de clientes."""
     ui.ciclo_menu(
         "Clientes",
         [

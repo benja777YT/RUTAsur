@@ -1,5 +1,3 @@
-"""RF02 · Gestión de buses: registrar, listar, consultar y cambiar estado."""
-
 from colorama import Fore
 
 from rutasur import persistencia as db
@@ -16,7 +14,6 @@ CAPACIDAD_MAXIMA: int = 80
 
 
 def listar_buses() -> list[Registro]:
-    """Todos los buses (orden ascendente por ID)."""
     return db.leer(ENTIDAD)
 
 
@@ -25,14 +22,12 @@ def _clave_id_bus(bus: Registro) -> int:
 
 
 def buscar_por_id(id_bus: int, buses: list[Registro] | None = None) -> Registro | None:
-    """Búsqueda binaria por ID."""
     datos = buses if buses is not None else listar_buses()
     indice = busqueda_binaria(datos, id_bus, _clave_id_bus)
     return datos[indice] if indice != -1 else None
 
 
 def buscar_por_patente(patente: str, buses: list[Registro] | None = None) -> Registro | None:
-    """Búsqueda secuencial por patente (las patentes no están ordenadas)."""
     datos = buses if buses is not None else listar_buses()
 
     def misma_patente(bus: Registro) -> bool:
@@ -43,7 +38,6 @@ def buscar_por_patente(patente: str, buses: list[Registro] | None = None) -> Reg
 
 
 def registrar_bus(patente: str, capacidad: str | int, estado: str = ESTADO_DISPONIBLE) -> Registro:
-    """Valida y registra un bus. Rechaza patentes duplicadas y capacidades inválidas."""
     patente_valida = validar_patente(patente)
     capacidad_valida = validar_entero(str(capacidad), "capacidad", 1, CAPACIDAD_MAXIMA)
     if estado not in ESTADOS:
@@ -63,7 +57,6 @@ def registrar_bus(patente: str, capacidad: str | int, estado: str = ESTADO_DISPO
 
 
 def cambiar_estado(id_bus: int, estado: str) -> Registro:
-    """Cambia el estado de disponibilidad de un bus."""
     if estado not in ESTADOS:
         raise ErrorValidacion(f"Estado inválido. Use: {', '.join(ESTADOS)}.")
     buses = listar_buses()
@@ -78,14 +71,12 @@ def cambiar_estado(id_bus: int, estado: str) -> Registro:
 # ----------------------------------------------------------------- consola --
 
 def mostrar_buses(buses: list[Registro]) -> None:
-    """Tabla de buses (no disponibles en rojo)."""
     filas = [[b["id_bus"], b["patente"], b["capacidad"], b["estado"]] for b in buses]
     colores = [Fore.GREEN if b["estado"] == ESTADO_DISPONIBLE else Fore.RED for b in buses]
     ui.tabla(["ID", "Patente", "Capacidad", "Estado"], filas, colores)
 
 
 def pedir_bus() -> Registro:
-    """Pide el ID de un bus existente."""
     while True:
         bus = buscar_por_id(ui.pedir_entero("ID del bus", 1))
         if bus is not None:
@@ -132,7 +123,6 @@ def _ui_cambiar_estado() -> None:
 
 
 def menu_buses() -> None:
-    """Submenú de buses."""
     ui.ciclo_menu(
         "Buses",
         [

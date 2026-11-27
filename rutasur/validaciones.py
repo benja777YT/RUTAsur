@@ -1,16 +1,10 @@
-"""Validaciones de entrada y normalización de datos.
-
-Cada función ``validar_*`` devuelve el valor ya normalizado o lanza
-``ErrorValidacion`` con un mensaje claro para el usuario.
-"""
-
 import re
 import unicodedata
 from datetime import date, datetime
 
 
 class ErrorValidacion(ValueError):
-    """Dato inválido o regla de negocio no cumplida."""
+    pass
 
 
 _PATRON_RUT = re.compile(r"^(\d{7,8})-([\dK])$")
@@ -21,13 +15,11 @@ _PATRON_PATENTE = re.compile(r"^([A-Z]{2}\d{4}|[A-Z]{4}\d{2})$")
 
 
 def normalizar(texto: str) -> str:
-    """Pasa a minúsculas y quita tildes (para comparar y ordenar alfabéticamente)."""
     descompuesto = unicodedata.normalize("NFD", texto.strip().lower())
     return "".join(c for c in descompuesto if unicodedata.category(c) != "Mn")
 
 
 def calcular_dv(cuerpo: str) -> str:
-    """Calcula el dígito verificador de un RUT chileno (módulo 11)."""
     suma = 0
     multiplicador = 2
     for digito in reversed(cuerpo):
@@ -42,7 +34,6 @@ def calcular_dv(cuerpo: str) -> str:
 
 
 def validar_rut(rut: str) -> str:
-    """Valida formato y dígito verificador. Devuelve el RUT como 12345678-9."""
     limpio = rut.replace(".", "").replace(" ", "").upper()
     if "-" not in limpio and len(limpio) >= 8:
         limpio = f"{limpio[:-1]}-{limpio[-1]}"
@@ -56,7 +47,6 @@ def validar_rut(rut: str) -> str:
 
 
 def validar_nombre(texto: str, campo: str) -> str:
-    """Valida nombres y apellidos (solo letras, espacios, guion y apóstrofo)."""
     limpio = " ".join(texto.split())
     if not limpio:
         raise ErrorValidacion(f"El campo '{campo}' es obligatorio.")
@@ -66,7 +56,6 @@ def validar_nombre(texto: str, campo: str) -> str:
 
 
 def validar_contacto(texto: str) -> str:
-    """Acepta un correo electrónico o un teléfono de 8 a 12 dígitos."""
     limpio = texto.strip()
     if not limpio:
         raise ErrorValidacion("El contacto es obligatorio (correo o teléfono).")
@@ -79,7 +68,6 @@ def validar_contacto(texto: str) -> str:
 
 
 def validar_patente(patente: str) -> str:
-    """Valida patentes chilenas: antigua AA1234 o nueva BBBB12."""
     limpio = patente.upper().replace("-", "").replace(" ", "").replace(".", "").replace("·", "")
     if not _PATRON_PATENTE.match(limpio):
         raise ErrorValidacion("Patente inválida. Formatos aceptados: AB1234 o BCDF12.")
@@ -87,7 +75,6 @@ def validar_patente(patente: str) -> str:
 
 
 def validar_entero(texto: str, campo: str, minimo: int | None = None, maximo: int | None = None) -> int:
-    """Convierte a entero y verifica el rango permitido."""
     try:
         valor = int(str(texto).strip())
     except ValueError as exc:
@@ -100,7 +87,6 @@ def validar_entero(texto: str, campo: str, minimo: int | None = None, maximo: in
 
 
 def validar_fecha(texto: str, permitir_pasado: bool = False) -> str:
-    """Valida una fecha AAAA-MM-DD. Por defecto no acepta fechas pasadas."""
     try:
         fecha = datetime.strptime(texto.strip(), "%Y-%m-%d").date()
     except ValueError as exc:
@@ -111,7 +97,6 @@ def validar_fecha(texto: str, permitir_pasado: bool = False) -> str:
 
 
 def validar_hora(texto: str) -> str:
-    """Valida una hora HH:MM en formato 24 horas."""
     try:
         hora = datetime.strptime(texto.strip(), "%H:%M")
     except ValueError as exc:
@@ -120,6 +105,5 @@ def validar_hora(texto: str) -> str:
 
 
 def minutos_del_dia(hora: str) -> int:
-    """Convierte 'HH:MM' en minutos transcurridos desde las 00:00."""
     horas, minutos = hora.split(":")
     return int(horas) * 60 + int(minutos)

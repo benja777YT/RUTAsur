@@ -1,11 +1,3 @@
-"""Regenera la carpeta datos/ con registros de prueba coherentes.
-
-Usa las mismas funciones del sistema (con todas sus validaciones), por lo que los
-datos resultantes respetan las reglas de negocio. Ejecutar desde la raíz:
-
-    python scripts/generar_datos_prueba.py
-"""
-
 import sys
 from pathlib import Path
 
@@ -18,12 +10,10 @@ from rutasur.validaciones import calcular_dv  # noqa: E402
 
 
 def rut(cuerpo: int) -> str:
-    """Arma un RUT válido a partir de su cuerpo numérico."""
     return f"{cuerpo}-{calcular_dv(str(cuerpo))}"
 
 
 def generar() -> None:
-    """Borra los datos actuales y crea el escenario de prueba."""
     db.configurar_directorio(RAIZ / "datos")
     db.asegurar_directorio()
     for entidad in db.ESQUEMAS:

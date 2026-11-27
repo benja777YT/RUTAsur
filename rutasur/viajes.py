@@ -1,5 +1,3 @@
-"""RF04 · Programación y consulta de viajes Concepción–Santiago / Santiago–Concepción."""
-
 from rutasur import buses, ciudades, tramos
 from rutasur import persistencia as db
 from rutasur import ui
@@ -20,7 +18,6 @@ HORAS_SEPARACION_BUS: int = 6  # un bus no puede tener dos salidas a menos de 6 
 
 
 def listar_viajes() -> list[Registro]:
-    """Todos los viajes (orden ascendente por ID)."""
     return db.leer(ENTIDAD)
 
 
@@ -29,19 +26,16 @@ def _clave_id_viaje(viaje: Registro) -> int:
 
 
 def buscar_por_id(id_viaje: int, viajes: list[Registro] | None = None) -> Registro | None:
-    """Búsqueda binaria por ID."""
     datos = viajes if viajes is not None else listar_viajes()
     indice = busqueda_binaria(datos, id_viaje, _clave_id_viaje)
     return datos[indice] if indice != -1 else None
 
 
 def posiciones(viaje: Registro) -> tuple[int, int]:
-    """Posiciones de la ciudad inicial y final del viaje."""
     return ciudades.posicion_de(int(viaje["id_origen"])), ciudades.posicion_de(int(viaje["id_destino"]))
 
 
 def recorrido(viaje: Registro) -> list[Registro]:
-    """Ciudades del viaje en el orden en que el bus las recorre."""
     lista = ciudades.listar_ciudades()
     inicio, fin = posiciones(viaje)
     if tramos.sentido(inicio, fin) == 1:
@@ -53,7 +47,6 @@ def recorrido(viaje: Registro) -> list[Registro]:
 
 
 def describir(viaje: Registro) -> str:
-    """Texto corto que identifica un viaje."""
     origen = ciudades.nombre_de(int(viaje["id_origen"]))
     destino = ciudades.nombre_de(int(viaje["id_destino"]))
     return f"Viaje {viaje['id_viaje']}: {origen} -> {destino}, {viaje['fecha']} {viaje['hora']}"
@@ -68,7 +61,6 @@ def programar_viaje(
     tarifa_base: int | str = TARIFA_BASE_DEFECTO,
     permitir_pasado: bool = False,
 ) -> Registro:
-    """Valida y programa un viaje de recorrido completo."""
     bus = buses.buscar_por_id(id_bus)
     if bus is None:
         raise ErrorValidacion(f"No existe el bus con ID {id_bus}.")
@@ -117,7 +109,6 @@ def programar_viaje(
 # ----------------------------------------------------------------- consola --
 
 def mostrar_viajes(viajes: list[Registro]) -> None:
-    """Tabla de viajes con datos del bus relacionado."""
     lista_buses = buses.listar_buses()
     filas: list[list[str]] = []
     for v in viajes:
@@ -135,7 +126,6 @@ def mostrar_viajes(viajes: list[Registro]) -> None:
 
 
 def pedir_viaje() -> Registro:
-    """Muestra los viajes y pide el ID de uno existente."""
     viajes = listar_viajes()
     if not viajes:
         raise ErrorValidacion("No hay viajes programados.")
@@ -148,7 +138,6 @@ def pedir_viaje() -> Registro:
 
 
 def pedir_tramo(viaje: Registro) -> tuple[int, int]:
-    """Pide origen y destino respetando el sentido del viaje. Devuelve IDs de ciudad."""
     paradas = recorrido(viaje)
     ui.subtitulo("Paradas del viaje (en orden de recorrido)")
     for numero, ciudad in enumerate(paradas, start=1):
@@ -210,7 +199,6 @@ def _ui_consultar() -> None:
 
 
 def menu_viajes() -> None:
-    """Submenú de viajes."""
     ui.ciclo_menu(
         "Viajes",
         [

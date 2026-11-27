@@ -1,14 +1,3 @@
-"""Interfaz de consola con señales visuales coherentes usando colorama.
-
-Convención de colores:
-- Cian brillante: títulos y menús.
-- Amarillo: encabezados de tablas y reportes.
-- Verde: confirmaciones / operaciones exitosas.
-- Rojo: errores.
-- Magenta: advertencias.
-- Azul: información.
-"""
-
 from collections.abc import Callable
 
 from colorama import Fore, Style, init
@@ -22,11 +11,10 @@ ANCHO: int = 64
 
 
 class OperacionCancelada(Exception):
-    """El usuario escribió 'x' para cancelar la operación en curso."""
+    pass
 
 
 def titulo(texto: str) -> None:
-    """Muestra un título principal enmarcado."""
     print()
     print(Fore.CYAN + Style.BRIGHT + "=" * ANCHO)
     print(Fore.CYAN + Style.BRIGHT + texto.upper().center(ANCHO))
@@ -34,38 +22,31 @@ def titulo(texto: str) -> None:
 
 
 def subtitulo(texto: str) -> None:
-    """Muestra el encabezado de un reporte o sección."""
     print()
     print(Fore.YELLOW + Style.BRIGHT + f"--- {texto} ---")
 
 
 def exito(mensaje: str) -> None:
-    """Mensaje de confirmación."""
     print(Fore.GREEN + Style.BRIGHT + f"[OK] {mensaje}")
 
 
 def error(mensaje: str) -> None:
-    """Mensaje de error."""
     print(Fore.RED + Style.BRIGHT + f"[ERROR] {mensaje}")
 
 
 def advertencia(mensaje: str) -> None:
-    """Mensaje de advertencia."""
     print(Fore.MAGENTA + Style.BRIGHT + f"[AVISO] {mensaje}")
 
 
 def info(mensaje: str) -> None:
-    """Mensaje informativo."""
     print(Fore.BLUE + Style.BRIGHT + f"[INFO] {mensaje}")
 
 
 def formato_pesos(valor: int) -> str:
-    """Formatea un monto en pesos chilenos: 10000 -> $10.000."""
     return "$" + f"{valor:,}".replace(",", ".")
 
 
 def tabla(encabezados: list[str], filas: list[list[str]], colores: list[str] | None = None) -> None:
-    """Imprime una tabla alineada. ``colores`` permite colorear filas (ej: anuladas en rojo)."""
     if not filas:
         advertencia("No hay registros para mostrar.")
         return
@@ -82,7 +63,6 @@ def tabla(encabezados: list[str], filas: list[list[str]], colores: list[str] | N
 
 
 def _leer(mensaje: str) -> str:
-    """Lee una línea del usuario; 'x' cancela la operación."""
     valor = input(Fore.WHITE + Style.BRIGHT + f"{mensaje}: " + Style.RESET_ALL).strip()
     if valor.lower() == "x":
         raise OperacionCancelada()
@@ -90,7 +70,6 @@ def _leer(mensaje: str) -> str:
 
 
 def pedir_texto(mensaje: str, obligatorio: bool = True) -> str:
-    """Pide un texto. Si es obligatorio, insiste hasta recibir algo."""
     while True:
         valor = _leer(mensaje)
         if valor or not obligatorio:
@@ -99,7 +78,6 @@ def pedir_texto(mensaje: str, obligatorio: bool = True) -> str:
 
 
 def pedir_entero(mensaje: str, minimo: int | None = None, maximo: int | None = None) -> int:
-    """Pide un entero dentro de un rango; repite la pregunta si el dato es inválido."""
     while True:
         texto = pedir_texto(mensaje)
         try:
@@ -116,7 +94,6 @@ def pedir_entero(mensaje: str, minimo: int | None = None, maximo: int | None = N
 
 
 def confirmar(mensaje: str) -> bool:
-    """Pregunta sí/no."""
     while True:
         respuesta = pedir_texto(f"{mensaje} (s/n)").lower()
         if respuesta in ("s", "si", "sí"):
@@ -127,12 +104,10 @@ def confirmar(mensaje: str) -> bool:
 
 
 def pausar() -> None:
-    """Espera a que el usuario presione Enter."""
     input(Style.DIM + "Presione Enter para continuar..." + Style.RESET_ALL)
 
 
 def menu(nombre: str, opciones: list[tuple[str, str]]) -> str:
-    """Muestra un menú y devuelve la clave de la opción elegida."""
     titulo(nombre)
     for clave, texto in opciones:
         print(Fore.CYAN + f"  [{clave}] " + Style.RESET_ALL + texto)
@@ -145,7 +120,6 @@ def menu(nombre: str, opciones: list[tuple[str, str]]) -> str:
 
 
 def ejecutar(accion: Callable[[], None]) -> None:
-    """Ejecuta una acción del menú capturando errores previsibles."""
     info("Puede escribir 'x' en cualquier pregunta para cancelar.")
     try:
         accion()
@@ -159,7 +133,6 @@ def ejecutar(accion: Callable[[], None]) -> None:
 
 
 def ciclo_menu(nombre: str, opciones: list[tuple[str, str]], acciones: dict[str, Callable[[], None]]) -> None:
-    """Repite un submenú hasta que el usuario elige '0' (volver)."""
     while True:
         eleccion = menu(nombre, opciones)
         if eleccion == "0":
