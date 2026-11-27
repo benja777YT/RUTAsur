@@ -1,4 +1,4 @@
-"""RF05 y RF06 · Venta de pasajes y reutilización de asientos por tramo."""
+"""RF05, RF06 y RF07 · Venta de pasajes, reutilización de asientos por tramo y anulación."""
 
 from colorama import Fore, Style
 
@@ -123,6 +123,19 @@ def vender_pasaje(id_cliente: int, id_viaje: int, id_origen: int, id_destino: in
     return registro
 
 
+def anular_pasaje(id_pasaje: int) -> Registro:
+    """Marca un pasaje como anulado. Solo libera el asiento en el tramo de ese pasaje."""
+    pasajes = listar_pasajes()
+    pasaje = buscar_por_id(id_pasaje, pasajes)
+    if pasaje is None:
+        raise ErrorValidacion(f"No existe el pasaje con ID {id_pasaje}.")
+    if pasaje["estado"] == ESTADO_ANULADO:
+        raise ErrorValidacion(f"El pasaje {id_pasaje} ya se encuentra anulado.")
+    pasaje["estado"] = ESTADO_ANULADO
+    db.guardar(ENTIDAD, pasajes)
+    return pasaje
+
+
 # ----------------------------------------------------------------- consola --
 
 def mostrar_mapa_asientos(ocupacion: dict[int, Registro | None]) -> None:
@@ -205,6 +218,24 @@ def _ui_vender() -> None:
     ui.exito(f"Pasaje {pasaje['id_pasaje']} vendido por {ui.formato_pesos(int(pasaje['valor']))}.")
 
 
+def _ui_anular() -> None:
+    ui.subtitulo("Anular pasaje")
+    pasaje = buscar_por_id(ui.pedir_entero("ID del pasaje", 1))
+    if pasaje is None:
+        raise ErrorValidacion("No existe un pasaje con ese ID.")
+    mostrar_pasajes([pasaje])
+    if pasaje["estado"] == ESTADO_ANULADO:
+        raise ErrorValidacion(f"El pasaje {pasaje['id_pasaje']} ya se encuentra anulado.")
+    if not ui.confirmar("¿Anular este pasaje?"):
+        ui.advertencia("No se realizaron cambios.")
+        return
+    anular_pasaje(int(pasaje["id_pasaje"]))
+    ui.exito(
+        f"Pasaje {pasaje['id_pasaje']} anulado. El asiento {pasaje['asiento']} quedó libre solo en el tramo "
+        f"{ciudades.nombre_de(int(pasaje['id_origen']))} -> {ciudades.nombre_de(int(pasaje['id_destino']))}."
+    )
+
+
 def ui_pasajes_viaje() -> None:
     """Pasajes vigentes y anulados de un viaje."""
     ui.subtitulo("Pasajes vigentes y anulados de un viaje")
@@ -222,8 +253,9 @@ def menu_pasajes() -> None:
         "Pasajes",
         [
             ("1", "Vender pasaje"),
-            ("2", "Ver pasajes de un viaje"),
+            ("2", "Anular pasaje"),
+            ("3", "Ver pasajes de un viaje (vigentes y anulados)"),
             ("0", "Volver"),
         ],
-        {"1": _ui_vender, "2": ui_pasajes_viaje},
+        {"1": _ui_vender, "2": _ui_anular, "3": ui_pasajes_viaje},
     )
