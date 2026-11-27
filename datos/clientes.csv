@@ -1,0 +1,9 @@
+id_cliente,rut,nombres,apellido_paterno,apellido_materno,contacto
+1,19876543-0,Valentina Andrea,Soto,Muñoz,valentina.soto@mail.cl
+2,20123456-5,Matías Ignacio,Rojas,Pérez,+56911112222
+3,18765432-7,Camila Fernanda,Soto,Araya,camila.soto@mail.cl
+4,17654321-3,José Tomás,Álvarez,Contreras,+56933334444
+5,16543210-K,Francisca,Muñoz,Vega,fran.munoz@mail.cl
+6,21098765-7,Diego Alonso,Fuentes,Rojas,+56955556666
+7,15432109-8,Antonia,Herrera,Castro,antonia.h@mail.cl
+8,20987654-K,Benjamín,Navarro,Lagos,+56977778888
