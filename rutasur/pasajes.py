@@ -1,5 +1,3 @@
-"""RF05, RF06 y RF07 · Venta de pasajes, reutilización de asientos por tramo y anulación."""
-
 from colorama import Fore, Style
 
 from rutasur import buses, ciudades, clientes, tramos, viajes
@@ -15,7 +13,6 @@ ESTADO_ANULADO = "anulado"
 
 
 def listar_pasajes() -> list[Registro]:
-    """Todos los pasajes (orden ascendente por ID)."""
     return db.leer(ENTIDAD)
 
 
@@ -24,14 +21,12 @@ def _clave_id_pasaje(pasaje: Registro) -> int:
 
 
 def buscar_por_id(id_pasaje: int, pasajes: list[Registro] | None = None) -> Registro | None:
-    """Búsqueda binaria por ID."""
     datos = pasajes if pasajes is not None else listar_pasajes()
     indice = busqueda_binaria(datos, id_pasaje, _clave_id_pasaje)
     return datos[indice] if indice != -1 else None
 
 
 def pasajes_de_viaje(id_viaje: int, solo_vigentes: bool = False, pasajes: list[Registro] | None = None) -> list[Registro]:
-    """Pasajes de un viaje (búsqueda secuencial por id_viaje)."""
     datos = pasajes if pasajes is not None else listar_pasajes()
 
     def pertenece(pasaje: Registro) -> bool:
@@ -43,13 +38,11 @@ def pasajes_de_viaje(id_viaje: int, solo_vigentes: bool = False, pasajes: list[R
 
 
 def posiciones_pasaje(pasaje: Registro) -> tuple[int, int]:
-    """Posiciones de origen y destino de un pasaje."""
     return ciudades.posicion_de(int(pasaje["id_origen"])), ciudades.posicion_de(int(pasaje["id_destino"]))
 
 
 def conflicto_asiento(id_viaje: int, asiento: int, pos_origen: int, pos_destino: int,
                       pasajes: list[Registro] | None = None) -> Registro | None:
-    """Devuelve el pasaje VIGENTE que ya ocupa ese asiento en un tramo superpuesto, o None."""
     for pasaje in pasajes_de_viaje(id_viaje, solo_vigentes=True, pasajes=pasajes):
         if int(pasaje["asiento"]) != asiento:
             continue
@@ -61,7 +54,6 @@ def conflicto_asiento(id_viaje: int, asiento: int, pos_origen: int, pos_destino:
 
 def ocupacion_tramo(viaje: Registro, pos_origen: int, pos_destino: int,
                     pasajes: list[Registro] | None = None) -> dict[int, Registro | None]:
-    """Para cada asiento del bus: el pasaje que lo ocupa en el tramo, o None si está libre."""
     bus = buses.buscar_por_id(int(viaje["id_bus"]))
     if bus is None:
         raise ErrorValidacion(f"El bus {viaje['id_bus']} del viaje no existe.")
@@ -73,7 +65,6 @@ def ocupacion_tramo(viaje: Registro, pos_origen: int, pos_destino: int,
 
 
 def vender_pasaje(id_cliente: int, id_viaje: int, id_origen: int, id_destino: int, asiento: int | str) -> Registro:
-    """Valida todas las reglas de negocio y registra el pasaje con su precio calculado."""
     if clientes.buscar_por_id(id_cliente) is None:
         raise ErrorValidacion(f"No existe el cliente con ID {id_cliente}.")
     viaje = viajes.buscar_por_id(id_viaje)
@@ -124,7 +115,6 @@ def vender_pasaje(id_cliente: int, id_viaje: int, id_origen: int, id_destino: in
 
 
 def anular_pasaje(id_pasaje: int) -> Registro:
-    """Marca un pasaje como anulado. Solo libera el asiento en el tramo de ese pasaje."""
     pasajes = listar_pasajes()
     pasaje = buscar_por_id(id_pasaje, pasajes)
     if pasaje is None:
@@ -139,7 +129,6 @@ def anular_pasaje(id_pasaje: int) -> Registro:
 # ----------------------------------------------------------------- consola --
 
 def mostrar_mapa_asientos(ocupacion: dict[int, Registro | None]) -> None:
-    """Dibuja los asientos en filas de 4 (2 + pasillo + 2). Verde libre, rojo ocupado."""
     ui.subtitulo("Mapa de asientos para el tramo (verde = libre, rojo = ocupado)")
     linea = ""
     for asiento, pasaje in ocupacion.items():
@@ -157,7 +146,6 @@ def mostrar_mapa_asientos(ocupacion: dict[int, Registro | None]) -> None:
 
 
 def mostrar_pasajes(lista: list[Registro]) -> None:
-    """Tabla de pasajes con su estado (anulados en rojo)."""
     lista_clientes = clientes.listar_clientes()
     filas: list[list[str]] = []
     colores: list[str] = []
@@ -177,7 +165,6 @@ def mostrar_pasajes(lista: list[Registro]) -> None:
 
 
 def pedir_cliente() -> Registro:
-    """Pide un cliente por RUT (con guion) o por ID."""
     while True:
         texto = ui.pedir_texto("RUT o ID del cliente")
         try:
@@ -237,7 +224,6 @@ def _ui_anular() -> None:
 
 
 def ui_pasajes_viaje() -> None:
-    """Pasajes vigentes y anulados de un viaje."""
     ui.subtitulo("Pasajes vigentes y anulados de un viaje")
     viaje = viajes.pedir_viaje()
     ui.subtitulo(viajes.describir(viaje))
@@ -248,7 +234,6 @@ def ui_pasajes_viaje() -> None:
 
 
 def menu_pasajes() -> None:
-    """Submenú de pasajes."""
     ui.ciclo_menu(
         "Pasajes",
         [

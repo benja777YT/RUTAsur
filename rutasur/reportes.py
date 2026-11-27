@@ -1,5 +1,3 @@
-"""RF08 y RF09 · Nómina de pasajeros ordenada, recaudación, ocupación y listados."""
-
 from typing import TypedDict
 
 from rutasur import buses, ciudades, clientes, pasajes, viajes
@@ -9,8 +7,6 @@ from rutasur.validaciones import ErrorValidacion, normalizar
 
 
 class FilaNomina(TypedDict):
-    """Una fila de la nómina (cruce entre pasajes y clientes)."""
-
     id_pasaje: int
     asiento: int
     apellido_paterno: str
@@ -22,7 +18,6 @@ class FilaNomina(TypedDict):
 
 
 def construir_nomina(id_viaje: int) -> list[FilaNomina]:
-    """Relaciona los pasajes VIGENTES del viaje con sus clientes (sin crear otro archivo)."""
     viaje = viajes.buscar_por_id(id_viaje)
     if viaje is None:
         raise ErrorValidacion(f"No existe el viaje con ID {id_viaje}.")
@@ -49,7 +44,6 @@ def construir_nomina(id_viaje: int) -> list[FilaNomina]:
 # principal y los siguientes resuelven los empates.
 
 def clave_apellido(fila: FilaNomina) -> tuple[str, str, str, int, int]:
-    """(a) Apellido paterno; empates: apellido materno, nombres, asiento, orden de embarque."""
     return (
         normalizar(fila["apellido_paterno"]),
         normalizar(fila["apellido_materno"]),
@@ -60,7 +54,6 @@ def clave_apellido(fila: FilaNomina) -> tuple[str, str, str, int, int]:
 
 
 def clave_nombres(fila: FilaNomina) -> tuple[str, str, str, int, int]:
-    """(b) Nombres; empates: apellido paterno, apellido materno, asiento, orden de embarque."""
     return (
         normalizar(fila["nombres"]),
         normalizar(fila["apellido_paterno"]),
@@ -71,7 +64,6 @@ def clave_nombres(fila: FilaNomina) -> tuple[str, str, str, int, int]:
 
 
 def clave_asiento(fila: FilaNomina) -> tuple[int, int, str, str]:
-    """(c) Asiento; empates: orden de embarque en el recorrido, apellido paterno, nombres."""
     return (
         fila["asiento"],
         fila["orden_embarque"],
@@ -88,7 +80,6 @@ CRITERIOS: dict[str, str] = {
 
 
 def ordenar_nomina(nomina: list[FilaNomina], criterio: str) -> list[FilaNomina]:
-    """Ordena con Merge Sort. Devuelve una lista nueva: no altera los archivos."""
     if criterio == "a":
         return merge_sort(nomina, clave_apellido)
     if criterio == "b":
@@ -99,7 +90,6 @@ def ordenar_nomina(nomina: list[FilaNomina], criterio: str) -> list[FilaNomina]:
 
 
 def recaudacion(id_viaje: int) -> tuple[int, int, int, int]:
-    """(monto vigente, cantidad vigentes, monto anulado, cantidad anulados)."""
     monto_vigente = cantidad_vigente = monto_anulado = cantidad_anulado = 0
     for pasaje in pasajes.pasajes_de_viaje(id_viaje):
         if pasaje["estado"] == pasajes.ESTADO_VIGENTE:
@@ -114,7 +104,6 @@ def recaudacion(id_viaje: int) -> tuple[int, int, int, int]:
 # ----------------------------------------------------------------- consola --
 
 def mostrar_nomina(nomina: list[FilaNomina]) -> None:
-    """Tabla de la nómina."""
     filas = [
         [str(f["asiento"]), f["apellido_paterno"], f["apellido_materno"], f["nombres"], f["embarque"], f["destino"]]
         for f in nomina
@@ -194,7 +183,6 @@ def _ui_listado_viajes() -> None:
 
 
 def menu_reportes() -> None:
-    """Submenú de consultas y reportes."""
     ui.ciclo_menu(
         "Consultas y reportes",
         [

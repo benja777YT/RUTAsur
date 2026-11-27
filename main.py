@@ -1,8 +1,3 @@
-"""Sistema de Gestión de Pasajes Interurbanos · RutaSur Transportes.
-
-Punto de entrada de la aplicación de consola. Ejecutar con:  python main.py
-"""
-
 from collections.abc import Callable
 
 from rutasur import buses, ciudades, clientes, pasajes, reportes, viajes
@@ -11,7 +6,6 @@ from rutasur import ui
 
 
 def inicializar() -> bool:
-    """Prepara la carpeta de datos y el catálogo de ciudades, y revisa la integridad de los archivos."""
     try:
         db.asegurar_directorio()
         if ciudades.inicializar_ciudades():
@@ -28,7 +22,6 @@ def inicializar() -> bool:
 
 
 def main() -> None:
-    """Menú principal: se repite hasta que el usuario elige salir."""
     ui.titulo("RutaSur Transportes · Sistema de pasajes")
     if not inicializar():
         return

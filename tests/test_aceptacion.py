@@ -1,13 +1,3 @@
-"""Pruebas mínimas de aceptación (sección 8 de la evaluación).
-
-Ejecutar desde la raíz del proyecto:
-
-    python -m unittest -v
-
-Cada prueba trabaja en una carpeta temporal, así los datos reales de datos/
-no se modifican.
-"""
-
 import shutil
 import subprocess
 import sys
@@ -29,13 +19,10 @@ FECHA = (date.today() + timedelta(days=10)).isoformat()
 
 
 def rut(cuerpo: int) -> str:
-    """RUT válido a partir del cuerpo."""
     return f"{cuerpo}-{calcular_dv(str(cuerpo))}"
 
 
 class BaseRutaSur(unittest.TestCase):
-    """Prepara una carpeta temporal con clientes, un bus y dos viajes."""
-
     def setUp(self) -> None:
         self.carpeta = Path(tempfile.mkdtemp(prefix="rutasur_test_"))
         db.configurar_directorio(self.carpeta)

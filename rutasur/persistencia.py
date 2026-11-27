@@ -1,21 +1,3 @@
-"""Persistencia en archivos CSV relacionados por identificadores.
-
-Cada entidad (clientes, buses, ciudades, viajes, pasajes) se guarda en su
-propio archivo CSV dentro de la carpeta ``datos/``. Las relaciones entre
-entidades se hacen solo mediante IDs (como claves foráneas), sin duplicar
-datos de otras entidades.
-
-Reglas que se cumplen aquí:
-- Si un archivo no existe o está vacío, se trata como una tabla sin registros.
-- Las filas incompletas o con IDs/números no enteros se omiten (y se cuentan)
-  para que el programa no termine de forma inesperada.
-- La escritura es atómica: se escribe un archivo temporal y luego se reemplaza
-  el original, así un corte a mitad de escritura no deja el CSV dañado.
-- Los IDs son autoincrementales (máximo + 1), por lo que cada archivo queda
-  siempre ordenado ascendentemente por su ID. Esa invariante es la que permite
-  usar búsqueda binaria por ID en el resto del sistema.
-"""
-
 import csv
 import os
 import tempfile
@@ -45,17 +27,15 @@ _filas_omitidas: dict[str, int] = {}
 
 
 class ErrorPersistencia(Exception):
-    """Error al leer o escribir un archivo de datos."""
+    pass
 
 
 def configurar_directorio(ruta: Path | str) -> None:
-    """Cambia la carpeta de datos (se usa en las pruebas automáticas)."""
     global DIR_DATOS
     DIR_DATOS = Path(ruta)
 
 
 def asegurar_directorio() -> None:
-    """Crea la carpeta de datos si no existe."""
     try:
         DIR_DATOS.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
@@ -63,14 +43,12 @@ def asegurar_directorio() -> None:
 
 
 def ruta_archivo(entidad: str) -> Path:
-    """Devuelve la ruta del CSV de una entidad."""
     if entidad not in ESQUEMAS:
         raise ErrorPersistencia(f"Entidad desconocida: {entidad}")
     return DIR_DATOS / f"{entidad}.csv"
 
 
 def _fila_valida(entidad: str, fila: dict[str, str | None]) -> bool:
-    """Indica si una fila tiene todos los campos y sus enteros son convertibles."""
     for campo in ESQUEMAS[entidad]:
         valor = fila.get(campo)
         if valor is None or valor.strip() == "":
@@ -84,10 +62,6 @@ def _fila_valida(entidad: str, fila: dict[str, str | None]) -> bool:
 
 
 def leer(entidad: str) -> list[Registro]:
-    """Lee todos los registros válidos de una entidad.
-
-    Un archivo inexistente o vacío devuelve una lista vacía.
-    """
     ruta = ruta_archivo(entidad)
     _filas_omitidas[entidad] = 0
     if not ruta.exists():
@@ -115,7 +89,6 @@ def leer(entidad: str) -> list[Registro]:
 
 
 def guardar(entidad: str, registros: list[Registro]) -> None:
-    """Sobrescribe el archivo de una entidad de forma atómica."""
     asegurar_directorio()
     ruta = ruta_archivo(entidad)
     campos = ESQUEMAS[entidad]
@@ -134,14 +107,12 @@ def guardar(entidad: str, registros: list[Registro]) -> None:
 
 
 def agregar(entidad: str, registro: Registro) -> None:
-    """Agrega un registro al final del archivo de la entidad."""
     registros = leer(entidad)
     registros.append(registro)
     guardar(entidad, registros)
 
 
 def siguiente_id(registros: list[Registro], campo_id: str) -> int:
-    """Genera el siguiente ID autoincremental (máximo actual + 1)."""
     mayor = 0
     for registro in registros:
         mayor = max(mayor, int(registro[campo_id]))
@@ -149,5 +120,4 @@ def siguiente_id(registros: list[Registro], campo_id: str) -> int:
 
 
 def filas_omitidas(entidad: str) -> int:
-    """Cantidad de filas inválidas omitidas en la última lectura de la entidad."""
     return _filas_omitidas.get(entidad, 0)
